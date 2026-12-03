@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تبادل خبرات | اسأل اللي جرّب قبلك</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='index/index.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <div class="container page-flash">{% include 'partials/flash.html' %}</div>
+
+    <!-- Hero (grey) -->
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="kicker">منصة لتبادل الخبرات المهنية</span>
+                <h1>اسأل اللي جرّب قبلك،<br>ووفّر على نفسك الطريق</h1>
+                <p class="hero-lead">خبراء حقيقيون في البرمجة والتصميم والتسويق وريادة الأعمال وغيرها، يشاركونك ما تعلّموه بعد سنين من التجربة — مباشرةً ومن غير تعقيد.</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('experts') }}" class="btn btn-primary-pop btn-lg">تصفّح الخبراء</a>
+                    <a href="{{ url_for('about') }}" class="btn btn-line btn-lg">تعرّف على الفكرة</a>
+                </div>
+                <form class="hero-search" action="{{ url_for('experts') }}" method="get" role="search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <label class="visually-hidden" for="heroSearch">ابحث عن خبير</label>
+                    <input id="heroSearch" type="search" name="q" placeholder="ابحث بمجال أو مسمّى… مثلاً: مصمم واجهات">
+                    <button type="submit" class="btn btn-primary-pop btn-sm">ابحث</button>
+                </form>
+            </div>
+
+            <!-- Example card, like the reference design -->
+            <aside class="hero-card" aria-label="مثال توضيحي">
+                <div class="hero-card-head">
+                    <h2>سؤال يقابل خبرة</h2>
+                    <span class="hero-card-tag">مثال توضيحي</span>
+                </div>
+                <div class="swap-box swap-box--mint">
+                    <small>عندي سؤال</small>
+                    <b>أبدأ في تصميم الواجهات منين؟</b>
+                </div>
+                <span class="swap-icon" aria-hidden="true"><i class="fas fa-exchange-alt fa-rotate-90"></i></span>
+                <div class="swap-box">
+                    <small>خبير جرّب</small>
+                    <b>مصممة واجهات · 6 سنين خبرة</b>
+                </div>
+                <p class="hero-card-note">على المنصة الآن <b>{{ total_experts }}</b> خبير منشور، بخبرة مجمّعة <b>{{ total_years }}+</b> سنة.</p>
+            </aside>
+        </div>
+    </header>
+
+    <!-- Features strip (white) -->
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature"><span class="feature-icon"><i class="fas fa-user-check"></i></span>خبراء بمراجعة المشرف</div>
+            <div class="feature"><span class="feature-icon"><i class="fas fa-layer-group"></i></span>{{ fields|length }} مجالات مختلفة</div>
+            <div class="feature"><span class="feature-icon"><i class="far fa-comments"></i></span>تواصل مباشر مع الخبير</div>
+            <div class="feature"><span class="feature-icon"><i class="far fa-check-circle"></i></span>مجانية وبلا تعقيد</div>
+        </div>
+    </section>
+
+    <!-- Why (grey) -->
+    <section class="section">
+        <div class="container why-grid">
+            <div>
+                <span class="kicker">ليه المنصة</span>
+                <h2 class="why-title">الإجابة الصادقة غالبًا<br>عند حد عدّى بنفس التجربة</h2>
+            </div>
+            <div>
+                <p class="why-text">كتير من الأسئلة المهمة ملهاش إجابة في الإنترنت: «أبدأ منين؟»، «أغيّر مجالي ولا لأ؟»، «إزاي أسعّر شغلي؟». «تبادل خبرات» بتوصّلك باللي سبقك في نفس الطريق.</p>
+                <a href="{{ url_for('about') }}" class="text-link">اقرأ الفكرة كاملة <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works (white) -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="kicker">إزاي بتشتغل</span>
+                    <h2>ثلاث خطوات بسيطة</h2>
+                </div>
+                <a href="{{ url_for('about') }}" class="text-link">التفاصيل <i class="fas fa-arrow-left"></i></a>
+            </div>
+            <ol class="steps">
+                <li class="step">
+                    <span class="step-num">1</span>
+                    <h3>اختار المجال</h3>
+                    <p>تصفّح الخبراء حسب المجال أو ابحث بالمسمّى اللي يناسب سؤالك.</p>
+                </li>
+                <li class="step">
+                    <span class="step-num">2</span>
+                    <h3>اقرأ الخبرة</h3>
+                    <p>كل خبير له صفحة فيها سنين خبرته والمواضيع اللي يقدر يساعدك فيها.</p>
+                </li>
+                <li class="step">
+                    <span class="step-num">3</span>
+                    <h3>تواصل أو شارك</h3>
+                    <p>كلّم الخبير من رابط التواصل، أو قدّم أنت كخبير وشارك اللي تعلّمته.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Fields (grey) -->
+    <section class="section">
+        <div class="container">
+            <span class="kicker">المجالات</span>
+            <h2 class="fields-title">في أي مجال تحتاج خبرة؟</h2>
+            <div class="field-pills">
+                {% for key, field in fields.items() %}
+                    <a class="field-pill" href="{{ url_for('experts', field=key) }}">
+                        <i class="fas {{ field[1] }}"></i> {{ field[0] }}
+                        <span class="field-count">{{ field_counts.get(key, 0) }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('experts') }}" class="text-link">استعرض كل الخبراء <i class="fas fa-arrow-left"></i></a>
+        </div>
+    </section>
+
+    <!-- Latest experts (white) -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="kicker">انضموا مؤخرًا</span>
+                    <h2>أحدث الخبراء على المنصة</h2>
+                </div>
+                <a href="{{ url_for('experts') }}" class="text-link">كل الخبراء <i class="fas fa-arrow-left"></i></a>
+            </div>
+            {% if latest %}
+                <div class="row g-4">
+                    {% for e in latest %}
+                        <div class="col-sm-6 col-lg-3">{% include 'partials/expert_card.html' %}</div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state card-pop">
+                    <span class="empty-icon"><i class="fas fa-user-tie"></i></span>
+                    <h2>لسه مفيش خبراء منشورين</h2>
+                    <p>أول خبير يتم قبوله هيظهر هنا. ممكن تكون أنت!</p>
+                    {% if session.get('user_id') and not session.get('is_admin') %}
+                        <a href="{{ url_for('become_expert') }}" class="btn btn-primary-pop">انضم كخبير</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- CTA (grey section, teal band) -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-band">
+                {% if session.get('is_admin') %}
+                    <div>
+                        <h2>طلبات جديدة مستنية مراجعتك</h2>
+                        <p>راجع طلبات الانضمام كخبير من لوحة الإدارة.</p>
+                    </div>
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-white btn-lg">لوحة الإدارة</a>
+                {% else %}
+                    <div>
+                        <h2>عندك خبرة تفيد غيرك؟</h2>
+                        <p>قدّم ملفك كخبير، وبعد مراجعة المشرف يظهر للناس اللي محتاجاك.</p>
+                    </div>
+                    <a href="{{ url_for('become_expert') }}" class="btn btn-white btn-lg">انضم كخبير</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='index/index.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة خبير | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/admin.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='add_expert/add_expert.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-shell">
+        {% include 'partials/admin_sidebar.html' %}
+        <div class="admin-content">
+            {% with page_title='إضافة خبير' %}{% include 'partials/admin_topbar.html' %}{% endwith %}
+            <main class="admin-main">
+                <form method="POST" action="{{ url_for('add_expert') }}" enctype="multipart/form-data" class="add-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <p class="add-intro">الخبير اللي تضيفه هنا يتنشر مباشرة في صفحة الخبراء، من غير طلب مراجعة.</p>
+                    {% include 'partials/flash.html' %}
+                    {% include 'partials/expert_form_fields.html' %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary-pop btn-lg"><i class="fas fa-user-plus"></i> نشر الخبير</button>
+                        <a href="{{ url_for('admin_dashboard') }}#experts" class="btn btn-line btn-lg">رجوع</a>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='common/expert_form.js') }}"></script>
+    <script src="{{ url_for('static', filename='common/video_field.js') }}"></script>
+    <script src="{{ url_for('static', filename='add_expert/add_expert.js') }}"></script>
+</body>
+</html>

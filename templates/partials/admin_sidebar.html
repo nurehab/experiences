@@ -1,0 +1,36 @@
+{# Admin sidebar. Collapses behind the menu button on small screens. #}
+<aside class="admin-sidebar collapse d-lg-flex" id="adminNav" aria-label="قائمة الإدارة">
+    <div class="admin-brand">{% with brand_class='brand-on-dark' %}{% include 'partials/brand.html' %}{% endwith %}</div>
+
+    <p class="side-label">الإدارة</p>
+    <ul class="side-links">
+        <li>
+            <a href="{{ url_for('admin_dashboard') }}" data-section="top"
+               class="side-link{% if request.endpoint == 'admin_dashboard' %} active{% endif %}"
+               {% if request.endpoint == 'admin_dashboard' %}aria-current="page"{% endif %}><i class="fas fa-chart-pie"></i>نظرة عامة</a>
+        </li>
+        <li>
+            <a href="{{ url_for('admin_dashboard') }}#requests" data-section="requests" class="side-link">
+                <i class="fas fa-inbox"></i>طلبات الانضمام
+                {% if pending_requests_count %}<span class="side-count" aria-label="{{ pending_requests_count }} قيد المراجعة">{{ pending_requests_count }}</span>{% endif %}
+            </a>
+        </li>
+        <li><a href="{{ url_for('admin_dashboard') }}#experts" data-section="experts" class="side-link"><i class="fas fa-user-tie"></i>الخبراء</a></li>
+        <li><a href="{{ url_for('admin_dashboard') }}#users" data-section="users" class="side-link"><i class="fas fa-users"></i>المستخدمين</a></li>
+        <li>
+            <a href="{{ url_for('add_expert') }}" class="side-link{% if request.endpoint == 'add_expert' %} active{% endif %}"
+               {% if request.endpoint == 'add_expert' %}aria-current="page"{% endif %}><i class="fas fa-user-plus"></i>إضافة خبير</a>
+        </li>
+    </ul>
+
+    <p class="side-label">المنصة</p>
+    <ul class="side-links">
+        <li><a href="{{ url_for('index') }}" class="side-link"><i class="fas fa-home"></i>العودة للموقع</a></li>
+        <li><a href="{{ url_for('experts') }}" class="side-link"><i class="fas fa-search"></i>صفحة الخبراء</a></li>
+        <li><a href="{{ url_for('members') }}" class="side-link"><i class="fas fa-user-friends"></i>ملفات الأعضاء</a></li>
+    </ul>
+
+    <div class="side-footer">
+        <a href="{{ url_for('logout') }}" class="side-link"><i class="fas fa-sign-out-alt fa-flip-horizontal"></i>تسجيل الخروج</a>
+    </div>
+</aside>

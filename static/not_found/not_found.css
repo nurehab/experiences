@@ -1,0 +1,23 @@
+/* 404 page */
+
+.nf {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.nf-code {
+    margin: 10px 0 0;
+    color: var(--teal-text);
+    font-family: var(--font-display);
+    font-size: clamp(5.5rem, 16vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nf h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+.nf p { margin: 0; color: var(--muted); }
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; }

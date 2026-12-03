@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة غير موجودة | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='not_found/not_found.css') }}" rel="stylesheet">
+</head>
+<body>
+    <main class="nf container">
+        {% include 'partials/brand.html' %}
+        <p class="nf-code" aria-hidden="true">٤٠٤</p>
+        <h1>الصفحة دي مش موجودة.</h1>
+        <p>يمكن الرابط اتغيّر، أو الخبير ده اتشال من المنصة.</p>
+        <div class="nf-actions">
+            <a href="{{ url_for('index') }}" class="btn btn-primary-pop">الرئيسية</a>
+            <a href="{{ url_for('experts') }}" class="btn btn-line">تصفّح الخبراء</a>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='not_found/not_found.js') }}"></script>
+</body>
+</html>

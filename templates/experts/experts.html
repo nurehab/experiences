@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخبراء | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='experts/experts.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="container">
+        <header class="page-head experts-head">
+            <div>
+                <ol class="crumbs"><li><a href="{{ url_for('index') }}">الرئيسية</a></li><li aria-current="page">الخبراء</li></ol>
+                <h1>الخبراء</h1>
+                <p>اختار المجال، اقرأ الخبرة، وتواصل مع الشخص اللي عدّى بنفس اللي أنت فيه.</p>
+            </div>
+            <div class="experts-total"><b>{{ experts|length }}</b><span>خبير منشور</span></div>
+        </header>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        <div class="toolbar card-pop">
+            <div class="search-field">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label class="visually-hidden" for="expertSearch">ابحث عن خبير</label>
+                <input id="expertSearch" type="search" placeholder="ابحث بالاسم أو المسمّى أو المجال…" autocomplete="off">
+            </div>
+            <div class="filter-bar" role="group" aria-label="تصفية حسب المجال" data-selected="{{ selected_field or 'all' }}">
+                <button type="button" class="filter-chip{% if not selected_field %} active{% endif %}" data-field="all">الكل <span class="count">{{ experts|length }}</span></button>
+                {% for key, field in fields.items() %}
+                    {% set n = experts|selectattr('field', 'equalto', key)|list|length %}
+                    <button type="button" class="filter-chip{% if selected_field == key %} active{% endif %}" data-field="{{ key }}"><i class="fas {{ field[1] }}"></i> {{ field[0] }} <span class="count">{{ n }}</span></button>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if experts %}
+            <p class="results-line" id="resultsLine" aria-live="polite"></p>
+            <div class="row g-4" id="expertGrid">
+                {% for e in experts %}
+                    <div class="col-sm-6 col-lg-4 col-xl-3 expert-col">{% include 'partials/expert_card.html' %}</div>
+                {% endfor %}
+            </div>
+            <div class="empty-state card-pop" id="noResults" hidden>
+                <span class="empty-icon"><i class="fas fa-search"></i></span>
+                <h2>مفيش نتائج مطابقة</h2>
+                <p>جرّب كلمة أخرى أو اختر مجالًا مختلفًا.</p>
+            </div>
+        {% else %}
+            <div class="empty-state card-pop">
+                <span class="empty-icon"><i class="fas fa-user-tie"></i></span>
+                <h2>لسه مفيش خبراء منشورين</h2>
+                <p>بمجرد ما المشرف يقبل أول طلب، هيظهر الخبير هنا.</p>
+                {% if session.get('user_id') and not session.get('is_admin') %}
+                    <a href="{{ url_for('become_expert') }}" class="btn btn-primary-pop">انضم كخبير</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='experts/experts.js') }}"></script>
+</body>
+</html>

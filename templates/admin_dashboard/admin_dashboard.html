@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/admin.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='admin_dashboard/admin_dashboard.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% set labels = {'pending': 'قيد المراجعة', 'approved': 'مقبول', 'rejected': 'مرفوض'} %}
+    <div class="admin-shell">
+        {% include 'partials/admin_sidebar.html' %}
+
+        <div class="admin-content">
+            {% with page_title='نظرة عامة' %}{% include 'partials/admin_topbar.html' %}{% endwith %}
+
+            <main class="admin-main" id="top">
+                {% include 'partials/flash.html' %}
+
+                <section class="kpis" aria-label="ملخص">
+                    <a href="#requests" class="kpi kpi--yellow"><span>طلبات تنتظرك</span><b>{{ status_counts['pending'] }}</b><i class="fas fa-inbox"></i></a>
+                    <a href="#experts" class="kpi kpi--navy"><span>خبراء منشورون</span><b>{{ experts|length }}</b><i class="fas fa-user-tie"></i></a>
+                    <a href="#users" class="kpi kpi--paper"><span>المستخدمون</span><b>{{ users|length }}</b><i class="fas fa-users"></i></a>
+                    <div class="kpi kpi--orange"><span>طلبات مرفوضة</span><b>{{ status_counts['rejected'] }}</b><i class="fas fa-times-circle"></i></div>
+                </section>
+
+                <!-- Requests -->
+                <section class="panel card-pop" id="requests">
+                    <div class="panel-head">
+                        <div>
+                            <h2>طلبات الانضمام كخبير</h2>
+                            <p>راجع كل طلب واقبله لينشر فورًا، أو ارفضه مع ذكر السبب.</p>
+                        </div>
+                        <div class="filter-bar" role="group" aria-label="تصفية حسب الحالة" data-default="{{ 'pending' if status_counts['pending'] else 'all' }}">
+                            {% set default_filter = 'pending' if status_counts['pending'] else 'all' %}
+                            <button type="button" class="filter-chip{% if default_filter == 'all' %} active{% endif %}" data-filter="all">الكل <span class="count">{{ requests|length }}</span></button>
+                            {% for key, label in labels.items() %}
+                                <button type="button" class="filter-chip{% if default_filter == key %} active{% endif %}" data-filter="{{ key }}">{{ label }} <span class="count">{{ status_counts[key] }}</span></button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead><tr><th>المتقدّم</th><th>المجال والخبرة</th><th>تاريخ الطلب</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+                            <tbody id="requestRows">
+                                {% for r in requests %}
+                                    <tr data-status="{{ r['status'] }}">
+                                        <td>
+                                            <div class="person">
+                                                <span class="avatar">{% if r['image_path'] %}<img src="{{ r['image_path'] | image_url }}" alt="">{% else %}{{ r['display_name'] | initials }}{% endif %}</span>
+                                                <div>
+                                                    <b>{{ r['display_name'] }}</b>
+                                                    <small>{{ r['headline'] }}</small>
+                                                    <small class="ltr">{{ r['applicant_email'] }}{% if r['user_id'] is none %} · حساب محذوف{% endif %}</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span class="chip chip-field">{{ fields[r['field']][0] }}</span><small class="years-note">{{ r['years_experience'] }} سنة خبرة</small></td>
+                                        <td class="nowrap ltr">{{ r['created_at'][:16] }}</td>
+                                        <td><span class="status-pill status-pill--{{ r['status'] }}">{{ labels[r['status']] }}</span></td>
+                                        <td>
+                                            <div class="row-actions">
+                                                <button type="button" class="icon-btn" data-details="req-{{ r['id'] }}" aria-label="تفاصيل الطلب" title="التفاصيل"><i class="far fa-eye"></i></button>
+                                                {% if r['status'] == 'pending' %}
+                                                    <form method="POST" action="{{ url_for('approve_request', request_id=r['id']) }}" data-confirm="approve"
+                                                          data-title="قبول الطلب" data-message="سيتم نشر ملف «{{ r['display_name'] }}» في صفحة الخبراء.">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <button type="submit" class="btn btn-approve btn-sm"><i class="fas fa-check"></i> قبول</button>
+                                                    </form>
+                                                    <form method="POST" action="{{ url_for('reject_request', request_id=r['id']) }}" data-confirm="reject"
+                                                          data-title="رفض الطلب" data-message="لن يُنشر ملف «{{ r['display_name'] }}». اكتب سببًا يساعده يحسّن طلبه.">
+                                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                        <input type="hidden" name="rejection_reason" value="">
+                                                        <button type="submit" class="btn btn-reject btn-sm"><i class="fas fa-times"></i> رفض</button>
+                                                    </form>
+                                                {% endif %}
+                                            </div>
+                                            <template id="req-{{ r['id'] }}">
+                                                <div class="details">
+                                                    <div class="details-head">
+                                                        <span class="avatar details-avatar">{% if r['image_path'] %}<img src="{{ r['image_path'] | image_url }}" alt="">{% else %}{{ r['display_name'] | initials }}{% endif %}</span>
+                                                        <div>
+                                                            <h3>{{ r['display_name'] }}</h3>
+                                                            <p>{{ r['headline'] }}</p>
+                                                            <span class="chip chip-field">{{ fields[r['field']][0] }}</span>
+                                                            <span class="status-pill status-pill--{{ r['status'] }}">{{ labels[r['status']] }}</span>
+                                                        </div>
+                                                    </div>
+                                                    <h4>النبذة</h4>
+                                                    <p class="details-bio">{{ r['bio'] }}</p>
+                                                    <h4>المواضيع</h4>
+                                                    <ul class="details-topics">{% for t in r['topics'] | topic_list %}<li>{{ t }}</li>{% endfor %}</ul>
+                                                    <dl class="details-meta">
+                                                        <dt>سنوات الخبرة</dt><dd>{{ r['years_experience'] }}</dd>
+                                                        <dt>صاحب الحساب</dt><dd>{{ r['applicant_name'] }} — <span class="ltr">{{ r['applicant_email'] }}</span>{% if r['user_id'] is none %} (محذوف){% endif %}</dd>
+                                                        <dt>رابط التواصل</dt><dd>{% if r['contact_link'] %}<a class="ltr" href="{{ r['contact_link'] }}" target="_blank" rel="noopener noreferrer">{{ r['contact_link'] }}</a>{% else %}—{% endif %}</dd>
+                                                        <dt>تاريخ الطلب</dt><dd class="ltr">{{ r['created_at'] }}</dd>
+                                                        {% if r['reviewed_at'] %}<dt>تاريخ المراجعة</dt><dd class="ltr">{{ r['reviewed_at'] }}</dd>{% endif %}
+                                                        {% if r['status'] == 'rejected' %}<dt>سبب الرفض</dt><dd>{{ r['rejection_reason'] or '—' }}</dd>{% endif %}
+                                                    </dl>
+                                                </div>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="5" class="empty-cell">لا توجد طلبات بعد.</td></tr>
+                                {% endfor %}
+                                {% if requests %}<tr id="requestsEmpty" hidden><td colspan="5" class="empty-cell">لا توجد طلبات بهذه الحالة.</td></tr>{% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Experts -->
+                <section class="panel card-pop" id="experts">
+                    <div class="panel-head">
+                        <div><h2>الخبراء المنشورون</h2><p>{{ experts|length }} خبير ظاهر في صفحة الخبراء.</p></div>
+                        <a href="{{ url_for('add_expert') }}" class="btn btn-primary-pop btn-sm"><i class="fas fa-user-plus"></i> إضافة خبير</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead><tr><th>الخبير</th><th>المجال</th><th>الخبرة</th><th>المصدر</th><th>إجراءات</th></tr></thead>
+                            <tbody>
+                                {% for e in experts %}
+                                    <tr>
+                                        <td>
+                                            <div class="person">
+                                                <span class="avatar">{% if e['image_path'] %}<img src="{{ e['image_path'] | image_url }}" alt="">{% else %}{{ e['display_name'] | initials }}{% endif %}</span>
+                                                <div><b>{{ e['display_name'] }}</b><small>{{ e['headline'] }}</small></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="chip chip-field">{{ fields[e['field']][0] }}</span></td>
+                                        <td class="nowrap">{{ e['years_experience'] }} سنة</td>
+                                        <td class="source">{{ 'طلب من ' ~ e['applicant_name'] if e['applicant_name'] else 'أضافه المشرف' }}</td>
+                                        <td>
+                                            <div class="row-actions">
+                                                <a href="{{ url_for('expert', expert_id=e['id']) }}" class="icon-btn" aria-label="عرض صفحة {{ e['display_name'] }}" title="عرض"><i class="far fa-eye"></i></a>
+                                                <form method="POST" action="{{ url_for('delete_expert', expert_id=e['id']) }}" data-confirm="delete"
+                                                      data-title="حذف الخبير" data-message="سيختفي «{{ e['display_name'] }}» من صفحة الخبراء{{ ' ومن طلبات الانضمام' if e['applicant_name'] }}.">
+                                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                    <button type="submit" class="icon-btn danger" aria-label="حذف {{ e['display_name'] }}" title="حذف"><i class="far fa-trash-alt"></i></button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="5" class="empty-cell">لا يوجد خبراء منشورون بعد.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Users -->
+                <section class="panel card-pop" id="users">
+                    <div class="panel-head"><div><h2>المستخدمون</h2><p>{{ users|length }} حساب مسجّل.</p></div></div>
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>إجراءات</th></tr></thead>
+                            <tbody>
+                                {% for u in users %}
+                                    <tr>
+                                        <td><a class="person" href="{{ url_for('member', user_id=u['id']) }}" title="عرض الملف"><span class="avatar avatar--sky">{% if u['avatar_path'] %}<img src="{{ u['avatar_path'] | image_url }}" alt="">{% else %}{{ u['name'] | initials }}{% endif %}</span><b>{{ u['name'] }}</b></a></td>
+                                        <td class="ltr">{{ u['email'] }}</td>
+                                        <td class="ltr">{{ u['phone'] }}</td>
+                                        <td>
+                                            <form method="POST" action="{{ url_for('delete_user', user_id=u['id']) }}" data-confirm="delete"
+                                                  data-title="حذف المستخدم" data-message="سيتم حذف حساب «{{ u['name'] }}» وصورة ملفه والفيديو بتاعه. طلباته السابقة تبقى محفوظة.">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button type="submit" class="icon-btn danger" aria-label="حذف {{ u['name'] }}" title="حذف"><i class="far fa-trash-alt"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="4" class="empty-cell">لا يوجد مستخدمون بعد.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title" id="confirmTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button></div>
+                <div class="modal-body">
+                    <p id="confirmMessage" class="mb-0"></p>
+                    <div id="reasonGroup" class="mt-3" hidden>
+                        <label class="form-label" for="confirmReason">سبب الرفض <span class="optional">(اختياري)</span></label>
+                        <textarea class="form-control" id="confirmReason" rows="3" maxlength="500"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-line" data-bs-dismiss="modal">إلغاء</button><button type="button" class="btn" id="confirmButton"></button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title" id="detailsTitle">تفاصيل الطلب</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button></div>
+                <div class="modal-body" id="detailsBody"></div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='admin_dashboard/admin_dashboard.js') }}"></script>
+</body>
+</html>

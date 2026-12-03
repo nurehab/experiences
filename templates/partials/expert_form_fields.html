@@ -1,0 +1,67 @@
+{# Expert profile fields, shared by "انضم كخبير" (members) and "إضافة خبير" (admin). Expects `form`.
+   Pages that include it also load common/video_field.js. #}
+<fieldset class="form-block">
+    <legend><span class="block-num">1</span> هويتك المهنية</legend>
+    <div class="field-grid">
+        <div>
+            <label class="form-label" for="display_name">الاسم الظاهر</label>
+            <input class="form-control" id="display_name" name="display_name" maxlength="80" required value="{{ form.display_name }}" placeholder="مثال: منى السيد">
+        </div>
+        <div>
+            <label class="form-label" for="headline">المسمّى المهني</label>
+            <input class="form-control" id="headline" name="headline" maxlength="120" required value="{{ form.headline }}" placeholder="مثال: مصممة تجربة مستخدم في شركة ناشئة">
+        </div>
+    </div>
+</fieldset>
+
+<fieldset class="form-block">
+    <legend><span class="block-num">2</span> خبرتك</legend>
+    <div class="field-grid">
+        <div>
+            <label class="form-label" for="field">المجال</label>
+            <select class="form-select" id="field" name="field" required>
+                <option value="" {% if not form.field %}selected{% endif %} disabled>اختر المجال</option>
+                {% for key, field in fields.items() %}
+                    <option value="{{ key }}" {% if form.field == key %}selected{% endif %}>{{ field[0] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label" for="years_experience">سنوات الخبرة</label>
+            <input class="form-control" type="number" id="years_experience" name="years_experience" min="0" max="60" required value="{{ form.years_experience }}" placeholder="مثال: 5">
+        </div>
+    </div>
+    <div>
+        <label class="form-label" for="bio">نبذة عنك</label>
+        <textarea class="form-control" id="bio" name="bio" rows="5" maxlength="1500" required placeholder="احكِ باختصار: بدأت إزاي، اشتغلت فين، وإيه أكتر حاجة اتعلمتها">{{ form.bio }}</textarea>
+        <div class="form-hint"><span id="bioCount">0</span> / 1500</div>
+    </div>
+    <div>
+        <label class="form-label" for="topics">مواضيع تقدر تساعد فيها <span class="optional">(كل موضوع في سطر)</span></label>
+        <textarea class="form-control" id="topics" name="topics" rows="4" maxlength="500" required placeholder="مراجعة السيرة الذاتية&#10;التحضير لمقابلات العمل&#10;أول خطوة في المجال">{{ form.topics }}</textarea>
+    </div>
+</fieldset>
+
+<fieldset class="form-block">
+    <legend><span class="block-num">3</span> التواصل والصورة</legend>
+    <div>
+        <label class="form-label" for="contact_link">رابط التواصل <span class="optional">(اختياري)</span></label>
+        <input class="form-control ltr-input" type="text" id="contact_link" name="contact_link" value="{{ form.contact_link }}" placeholder="https://linkedin.com/in/… أو mailto:you@mail.com">
+        <div class="form-hint">يظهر زر «تواصل» في صفحتك للأعضاء المسجّلين فقط.</div>
+    </div>
+    <div>
+        <span class="form-label d-block">صورة شخصية <span class="optional">(اختياري)</span></span>
+        <label class="upload-zone" for="image">
+            <span class="upload-icon"><i class="far fa-user-circle"></i></span>
+            <span class="upload-text"><b id="uploadLabel">اختر صورة</b><small>PNG, JPG, GIF, WEBP — حتى 5 ميجابايت</small></span>
+        </label>
+        <input class="visually-hidden" type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp">
+        <div class="form-error" id="imageError" role="alert" hidden></div>
+    </div>
+</fieldset>
+
+<fieldset class="form-block">
+    <legend><span class="block-num">4</span> فيديو تعريفي <span class="optional">(اختياري)</span></legend>
+    <p class="form-hint mt-0">فيديو قصير تعرّف فيه بنفسك أو تشرح حاجة من خبرتك: حط رابط يوتيوب، أو ارفع الفيديو من جهازك.</p>
+    {% include 'partials/video_field.html' %}
+</fieldset>

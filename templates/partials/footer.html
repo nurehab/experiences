@@ -1,0 +1,41 @@
+{# Site footer (white, like the reference design): brand + pages + account, then a thin bottom line. #}
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-cols">
+            <div class="footer-brand">
+                {% include 'partials/brand.html' %}
+                <p class="footer-text">منصة تجمع أصحاب الخبرة بمن يبحث عن نصيحة صادقة من شخص سبقه في نفس الطريق.</p>
+            </div>
+            <div>
+                <h5 class="footer-heading">الصفحات</h5>
+                <ul class="footer-links">
+                    <li><a href="{{ url_for('index') }}">الرئيسية</a></li>
+                    <li><a href="{{ url_for('experts') }}">الخبراء</a></li>
+                    <li><a href="{{ url_for('about') }}">عن المنصة</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="footer-heading">حسابك</h5>
+                <ul class="footer-links">
+                    {% if session.get('is_admin') %}
+                        <li><a href="{{ url_for('admin_dashboard') }}">لوحة الإدارة</a></li>
+                    {% elif session.get('user_id') %}
+                        <li><a href="{{ url_for('become_expert') }}">انضم كخبير</a></li>
+                        <li><a href="{{ url_for('my_requests') }}">طلباتي</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}">تسجيل الدخول</a></li>
+                        <li><a href="{{ url_for('register') }}">إنشاء حساب</a></li>
+                    {% endif %}
+                    {% if session.get('user_id') %}<li><a href="{{ url_for('logout') }}">تسجيل الخروج</a></li>{% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 تبادل خبرات. جميع الحقوق محفوظة.</span>
+            <span>اسأل · جرّب · شارك</span>
+        </div>
+    </div>
+</footer>
+
+<a href="#" class="back-to-top" aria-label="العودة للأعلى"><i class="fas fa-arrow-up"></i></a>

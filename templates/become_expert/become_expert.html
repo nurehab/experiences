@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انضم كخبير | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='become_expert/become_expert.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <main class="container">
+        <header class="page-head">
+            <ol class="crumbs"><li><a href="{{ url_for('my_requests') }}">طلباتي</a></li><li aria-current="page">انضم كخبير</li></ol>
+            <h1>شارك خبرتك مع اللي <span class="mark">محتاجها</span></h1>
+            <p>املأ ملفك المهني. المشرف هيراجعه، وبعد القبول هيظهر في صفحة الخبراء.</p>
+        </header>
+
+        {% if has_pending %}
+            <div class="pending-note card-pop">
+                <span class="empty-icon"><i class="far fa-clock"></i></span>
+                <div>
+                    <h2>طلبك قيد المراجعة</h2>
+                    <p>عندك طلب لسه المشرف بيراجعه. تقدر تتابع حالته من صفحة طلباتي، وبعد الرد تقدر ترسل طلبًا جديدًا.</p>
+                    <a href="{{ url_for('my_requests') }}" class="btn btn-dark-pop">تابع طلباتي <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        {% else %}
+            <div class="apply-layout">
+                <form method="POST" action="{{ url_for('become_expert') }}" enctype="multipart/form-data" class="apply-form" id="applyForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% include 'partials/flash.html' %}
+                    {% include 'partials/expert_form_fields.html' %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary-pop btn-lg"><i class="fas fa-paper-plane"></i> إرسال الطلب للمراجعة</button>
+                        <a href="{{ url_for('experts') }}" class="btn btn-line btn-lg">إلغاء</a>
+                    </div>
+                </form>
+
+                <aside class="apply-side">
+                    <p class="side-label">معاينة ملفك كما سيظهر</p>
+                    <article class="expert-card preview-card">
+                        <div class="expert-card-top">
+                            <span class="avatar expert-avatar" id="previewAvatar"><span id="previewInitials">؟</span><img id="previewImage" alt="" hidden></span>
+                            <span class="expert-years"><b id="previewYears">0</b> سنة خبرة</span>
+                        </div>
+                        <h3 id="previewName">اسمك</h3>
+                        <p class="expert-headline" id="previewHeadline">مسمّاك المهني</p>
+                        <div class="expert-card-foot">
+                            <span class="chip chip-field" id="previewField">المجال</span>
+                            <span class="expert-arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+                        </div>
+                    </article>
+
+                    <div class="tips card-soft">
+                        <h3>ملف قوي = قبول أسرع</h3>
+                        <ul>
+                            <li>اكتب مسمّى واضح: «مصممة واجهات · 6 سنين» أفضل من «مصممة».</li>
+                            <li>النبذة تحكي قصتك باختصار: بدأت إزاي ووصلت لإيه.</li>
+                            <li>المواضيع تكون محددة، كل موضوع في سطر.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        {% endif %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='common/expert_form.js') }}"></script>
+    <script src="{{ url_for('static', filename='common/video_field.js') }}"></script>
+    <script src="{{ url_for('static', filename='become_expert/become_expert.js') }}"></script>
+</body>
+</html>

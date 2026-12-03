@@ -1,0 +1,70 @@
+/* About page — follows the reference "الفكرة" page: intro, story card with a mint
+   highlight, a white split section, four numbered principles and a teal band. */
+
+.about-intro { padding-bottom: 4rem; }
+
+.story { padding: 28px 28px 24px; }
+.story p { margin: 0 0 14px; color: var(--ink-2); font-size: 15.5px; }
+
+.story-highlight {
+    margin: 22px 0 0 !important;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--teal-text) !important;
+    font-weight: 700;
+    font-size: 1.05rem !important;
+}
+
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center; }
+.split-title { margin: 12px 0 0; font-size: clamp(1.5rem, 3vw, 1.9rem); }
+.split-text { margin: 0; color: var(--muted); }
+
+.block-title { margin: 12px 0 28px; font-size: clamp(1.5rem, 3vw, 1.95rem); }
+
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.principle {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 22px;
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+}
+
+.principle-num, .flow li > span {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--teal-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.principle h3, .flow h3 { margin: 2px 0 4px; font-size: 1.05rem; }
+.principle p, .flow p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+.flow { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.flow li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 22px;
+    border: var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--paper);
+}
+
+.flow li > span { width: 38px; height: 38px; background: var(--teal); color: #fff; }
+
+@media (max-width: 767.98px) {
+    .split, .principles { grid-template-columns: 1fr; gap: 20px; }
+    .story { padding: 20px; }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ expert['display_name'] }} | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='expert/expert.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+    {% set field = fields[expert['field']] %}
+
+    <main class="container">
+        <ol class="crumbs crumbs-top">
+            <li><a href="{{ url_for('index') }}">الرئيسية</a></li>
+            <li><a href="{{ url_for('experts') }}">الخبراء</a></li>
+            <li><a href="{{ url_for('experts', field=expert['field']) }}">{{ field[0] }}</a></li>
+            <li aria-current="page">{{ expert['display_name'] }}</li>
+        </ol>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        <div class="profile-layout">
+            <aside class="profile-card card-pop">
+                <div class="profile-cover field-cover--{{ expert['id'] % 4 }}"></div>
+                <span class="avatar profile-avatar">
+                    {% if expert['image_path'] %}<img src="{{ expert['image_path'] | image_url }}" alt="{{ expert['display_name'] }}">{% else %}{{ expert['display_name'] | initials }}{% endif %}
+                </span>
+                <h1>{{ expert['display_name'] }}</h1>
+                <p class="profile-headline">{{ expert['headline'] }}</p>
+                <span class="chip chip-field"><i class="fas {{ field[1] }}"></i> {{ field[0] }}</span>
+
+                <dl class="profile-facts">
+                    <div><dt>سنوات الخبرة</dt><dd>{{ expert['years_experience'] }}</dd></div>
+                    <div><dt>على المنصة منذ</dt><dd class="ltr">{{ expert['created_at'][:10] }}</dd></div>
+                </dl>
+
+                {% if expert['contact_link'] %}
+                    <a href="{{ expert['contact_link'] }}" class="btn btn-primary-pop btn-lg w-100" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-comment-dots"></i> تواصل مع {{ expert['display_name'].split()[0] }}
+                    </a>
+                {% else %}
+                    <p class="no-contact">لم يضف الخبير رابط تواصل بعد.</p>
+                {% endif %}
+            </aside>
+
+            <div class="profile-main">
+                <section class="profile-section card-pop">
+                    <h2><span class="section-num">01</span> عن الخبير</h2>
+                    <p class="profile-bio">{{ expert['bio'] }}</p>
+                </section>
+
+                <section class="profile-section card-pop">
+                    <h2><span class="section-num">02</span> أقدر أساعدك في</h2>
+                    <ul class="topics">
+                        {% for topic in expert['topics'] | topic_list %}
+                            <li><i class="fas fa-check"></i> {{ topic }}</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+
+                {% if expert['video_url'] or expert['video_path'] %}
+                    <section class="profile-section card-pop">
+                        <h2><span class="section-num">03</span> فيديو تعريفي</h2>
+                        {% with video_url=expert['video_url'], video_path=expert['video_path'] %}{% include 'partials/video_player.html' %}{% endwith %}
+                    </section>
+                {% endif %}
+
+                <section class="profile-quote">
+                    <p><i class="fas fa-lightbulb"></i> نصيحة: لما تتواصل مع الخبير، اكتب سؤالك بشكل محدد واذكر خلفيتك باختصار — كده هتاخد إجابة أدق وأسرع.</p>
+                </section>
+            </div>
+        </div>
+
+        {% if related %}
+            <section class="section related">
+                <div class="section-head">
+                    <div>
+                        <span class="kicker">من نفس المجال</span>
+                        <h2>خبراء آخرون في {{ field[0] }}</h2>
+                    </div>
+                    <a href="{{ url_for('experts', field=expert['field']) }}" class="btn btn-line">عرض الكل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="row g-4">
+                    {% for e in related %}
+                        <div class="col-sm-6 col-lg-4">{% include 'partials/expert_card.html' %}</div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='expert/expert.js') }}"></script>
+</body>
+</html>

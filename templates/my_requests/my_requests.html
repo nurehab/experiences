@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='my_requests/my_requests.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+    {% set labels = {'pending': 'قيد المراجعة', 'approved': 'مقبول ومنشور', 'rejected': 'مرفوض', 'deleted': 'تم الحذف'} %}
+
+    <main class="container">
+        <header class="page-head requests-head">
+            <div>
+                <ol class="crumbs"><li><a href="{{ url_for('index') }}">الرئيسية</a></li><li aria-current="page">طلباتي</li></ol>
+                <h1>طلباتي</h1>
+                <p>كل طلب أرسلته للانضمام كخبير، وحالته لحظة بلحظة.</p>
+            </div>
+            <a href="{{ url_for('become_expert') }}" class="btn btn-primary-pop"><i class="fas fa-plus"></i> طلب جديد</a>
+        </header>
+
+        <div class="page-flash">{% include 'partials/flash.html' %}</div>
+
+        {% if requests %}
+            <div class="request-list">
+                {% for r in requests %}
+                    <article class="request-card card-pop request-card--{{ r['status'] }}">
+                        <div class="request-top">
+                            <span class="avatar">
+                                {% if r['image_path'] %}<img src="{{ r['image_path'] | image_url }}" alt="">{% else %}{{ r['display_name'] | initials }}{% endif %}
+                            </span>
+                            <div class="request-title">
+                                <h2>{{ r['display_name'] }} — {{ r['headline'] }}</h2>
+                                <span class="request-meta">
+                                    <span class="chip chip-field"><i class="fas {{ fields[r['field']][1] }}"></i> {{ fields[r['field']][0] }}</span>
+                                    <span>{{ r['years_experience'] }} سنة خبرة</span>
+                                </span>
+                            </div>
+                            <span class="status-pill status-pill--{{ r['status'] }}">{{ labels[r['status']] }}</span>
+                        </div>
+
+                        <ol class="timeline" aria-label="مراحل الطلب">
+                            <li class="done"><b>أُرسل</b><span class="ltr">{{ r['created_at'][:16] }}</span></li>
+                            <li class="{{ 'current' if r['status'] == 'pending' else 'done' }}"><b>مراجعة المشرف</b><span>{{ 'جارية الآن' if r['status'] == 'pending' else 'انتهت' }}</span></li>
+                            <li class="{{ 'done' if r['status'] == 'approved' else ('failed' if r['status'] in ('rejected', 'deleted') else '') }}">
+                                <b>{{ 'رُفض' if r['status'] == 'rejected' else ('اتحذف' if r['status'] == 'deleted' else 'النشر') }}</b>
+                                <span class="ltr">{{ r['reviewed_at'][:16] if r['reviewed_at'] else '—' }}</span>
+                            </li>
+                        </ol>
+
+                        {% if r['status'] == 'deleted' %}
+                            <div class="deleted-note"><i class="far fa-trash-alt"></i> حذف المشرف هذا الملف من صفحة الخبراء بتاريخ <span class="ltr">{{ r['deleted_at'][:16] }}</span>.</div>
+                        {% elif r['status'] == 'rejected' %}
+                            <div class="reject-reason"><b>سبب الرفض:</b> {{ r['rejection_reason'] or 'لم يذكر المشرف سببًا.' }}</div>
+                        {% elif r['status'] == 'approved' %}
+                            {% if r['expert_id'] %}
+                                <a href="{{ url_for('expert', expert_id=r['expert_id']) }}" class="btn btn-dark-pop btn-sm">شاهد ملفك المنشور <i class="fas fa-arrow-left"></i></a>
+                            {% else %}
+                                <p class="removed-note">تمت إزالة هذا الملف من المنصة بواسطة المشرف.</p>
+                            {% endif %}
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state card-pop">
+                <span class="empty-icon"><i class="fas fa-inbox"></i></span>
+                <h2>لسه ما أرسلتش أي طلب</h2>
+                <p>شارك خبرتك وكن مرجعًا لغيرك. الطلب بياخد دقايق.</p>
+                <a href="{{ url_for('become_expert') }}" class="btn btn-primary-pop">انضم كخبير</a>
+            </div>
+        {% endif %}
+    </main>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='my_requests/my_requests.js') }}"></script>
+</body>
+</html>

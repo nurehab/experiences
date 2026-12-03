@@ -1,0 +1,17 @@
+{# Expert card. Expects `e`: a row with id, display_name, headline, field, years_experience, image_path. #}
+{% set tones = ['', 'avatar--orange', 'avatar--sky', 'avatar--lilac'] %}
+<article class="expert-card" data-field="{{ e['field'] }}" data-search="{{ e['display_name'] }} {{ e['headline'] }} {{ fields[e['field']][0] }}">
+    <a href="{{ url_for('expert', expert_id=e['id']) }}" class="expert-card-link" aria-label="عرض صفحة {{ e['display_name'] }}"></a>
+    <div class="expert-card-top">
+        <span class="avatar expert-avatar {{ tones[e['id'] % 4] }}">
+            {% if e['image_path'] %}<img src="{{ e['image_path'] | image_url }}" alt="" loading="lazy">{% else %}{{ e['display_name'] | initials }}{% endif %}
+        </span>
+        <span class="expert-years"><b>{{ e['years_experience'] }}</b> سنة خبرة</span>
+    </div>
+    <h3>{{ e['display_name'] }}</h3>
+    <p class="expert-headline">{{ e['headline'] }}</p>
+    <div class="expert-card-foot">
+        <span class="chip chip-field"><i class="fas {{ fields[e['field']][1] }}"></i> {{ fields[e['field']][0] }}</span>
+        <span class="expert-arrow" aria-hidden="true"><i class="fas fa-arrow-left"></i></span>
+    </div>
+</article>

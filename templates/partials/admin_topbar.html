@@ -1,0 +1,15 @@
+{# Admin top bar. Expects `page_title`. #}
+<header class="admin-topbar">
+    <div class="topbar-title">
+        <button class="icon-btn d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav"
+                aria-controls="adminNav" aria-expanded="false" aria-label="القائمة"><i class="fas fa-bars"></i></button>
+        <div>
+            <span class="topbar-kicker">لوحة الإدارة</span>
+            <h1>{{ page_title }}</h1>
+        </div>
+    </div>
+    <div class="topbar-actions">
+    <button type="button" class="icon-btn theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+    <span class="user-chip"><span class="avatar avatar--navy" aria-hidden="true"><i class="fas fa-shield-alt"></i></span>{{ session.get('user_name', 'Admin') }}</span>
+    </div>
+</header>

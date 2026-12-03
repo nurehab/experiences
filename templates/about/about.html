@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن المنصة | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='about/about.css') }}" rel="stylesheet">
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+
+    <!-- Intro + story (grey) -->
+    <main class="about-intro">
+        <div class="container">
+            <div class="page-flash">{% include 'partials/flash.html' %}</div>
+            <header class="page-head">
+                <span class="kicker">عن المنصة</span>
+                <h1>فكرة تبادل خبرات</h1>
+                <p>اتولدت المنصة من سؤال بسيط: ليه اللي عنده خبرة مش لاقي اللي محتاجها، واللي محتاج نصيحة مش عارف يوصل لمين جرّب؟</p>
+            </header>
+
+            <article class="story card-pop">
+                <p>تخيّل إنك واقف قدام قرار مهم: تبدأ في مجال جديد، تغيّر شغلك، أو تسعّر أول مشروع ليك. بتدوّر على الإنترنت وتلاقي كلام عام ما بيجاوبش على حالتك.</p>
+                <p>وفي نفس الوقت، في ناس عدّت بنفس التجربة بالظبط وتقدر تختصر عليك سنين — بس مفيش حلقة وصل بينكم.</p>
+                <p class="story-highlight">من هنا جت «تبادل خبرات»: منصة بتربط اللي عنده سنين تجربة باللي لسه بيبدأ، عشان يتعلّموا من بعض من غير حواجز.</p>
+            </article>
+        </div>
+    </main>
+
+    <!-- What it is (white) -->
+    <section class="section section-white">
+        <div class="container split">
+            <div>
+                <span class="kicker">إيه هي المنصة؟</span>
+                <h2 class="split-title">أكتر من مجرد نصايح عامة</h2>
+            </div>
+            <p class="split-text">«تبادل خبرات» مساحة مخصصة لأصحاب الخبرة الحقيقية. كل خبير ليه صفحة فيها مجاله وسنين خبرته والمواضيع اللي يقدر يساعد فيها، وتقدر تتواصل معاه مباشرة.</p>
+        </div>
+    </section>
+
+    <!-- Four principles (grey) -->
+    <section class="section">
+        <div class="container">
+            <span class="kicker">ليه تبادل خبرات</span>
+            <h2 class="block-title">أربعة أسس بنقوم عليها</h2>
+            <div class="principles">
+                <div class="principle"><span class="principle-num">1</span><div><h3>خبرة حقيقية</h3><p>الإجابة الصادقة غالبًا عند شخص عدّى بنفس التجربة.</p></div></div>
+                <div class="principle"><span class="principle-num">2</span><div><h3>خبراء بمراجعة</h3><p>أي ملف خبير ما بيظهرش غير بعد ما المشرف يراجعه ويوافق عليه.</p></div></div>
+                <div class="principle"><span class="principle-num">3</span><div><h3>مجانية ومجتمعية</h3><p>مفيش اشتراكات ولا رسوم. الخبير بيشارك لأنه عارف قيمة النصيحة.</p></div></div>
+                <div class="principle"><span class="principle-num">4</span><div><h3>بلا تعقيد</h3><p>خطوات قليلة وواضحة، توصّلك للي محتاجه بأقصر طريق.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request journey (white) -->
+    <section class="section section-white">
+        <div class="container">
+            <span class="kicker">رحلة الطلب</span>
+            <h2 class="block-title">من التقديم لحد ما ملفك يظهر</h2>
+            <ol class="flow">
+                <li><span>1</span><div><h3>تسجّل حساب</h3><p>اسم وبريد ورقم وكلمة مرور — دقيقة واحدة.</p></div></li>
+                <li><span>2</span><div><h3>تملأ ملف الخبرة</h3><p>مجالك، سنين خبرتك، نبذة، والمواضيع اللي تقدر تساعد فيها.</p></div></li>
+                <li><span>3</span><div><h3>المشرف يراجع</h3><p>طلبك يظهر «قيد المراجعة» في صفحة طلباتي.</p></div></li>
+                <li><span>4</span><div><h3>ملفك يتنشر</h3><p>بعد القبول تظهر في صفحة الخبراء ويقدر الأعضاء يتواصلوا معاك.</p></div></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- CTA (grey section, teal band) -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-band">
+                <div>
+                    <h2>جاهز تبدأ؟</h2>
+                    <p>تصفّح الخبراء، أو شارك خبرتك مع اللي محتاجها.</p>
+                </div>
+                <a href="{{ url_for('experts') }}" class="btn btn-white btn-lg">تصفّح الخبراء</a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='about/about.js') }}"></script>
+</body>
+</html>

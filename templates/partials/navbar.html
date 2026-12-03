@@ -1,0 +1,66 @@
+{% set nav_items = [
+    ('index', 'الرئيسية'),
+    ('experts', 'الخبراء'),
+    ('members', 'الأعضاء'),
+    ('about', 'عن المنصة'),
+] %}
+{% set is_member = session.get('user_id') and not session.get('is_admin') %}
+{% if is_member %}
+    {% set nav_items = nav_items + [('my_requests', 'طلباتي')] %}
+{% endif %}
+<nav class="site-nav navbar navbar-expand-xl sticky-top">
+    <div class="container">
+        {% include 'partials/brand.html' %}
+
+        <div class="nav-mobile-tools d-xl-none">
+            <button type="button" class="icon-btn theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                aria-controls="siteNav" aria-expanded="false" aria-label="القائمة">
+            <span class="fas fa-bars"></span>
+        </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="siteNav">
+            <ul class="navbar-nav nav-links">
+                {% for endpoint, label in nav_items %}
+                    {% set is_active = request.endpoint == endpoint or (endpoint == 'experts' and request.endpoint == 'expert')
+                                    or (endpoint == 'members' and request.endpoint == 'member') %}
+                    <li class="nav-item">
+                        <a href="{{ url_for(endpoint) }}" class="nav-link{% if is_active %} active{% endif %}"
+                           {% if is_active %}aria-current="page"{% endif %}>{{ label }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn theme-toggle d-none d-xl-inline-grid" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري"><i class="fas fa-moon"></i></button>
+                {% if is_member %}
+                    <a href="{{ url_for('become_expert') }}" class="btn btn-primary-pop btn-sm{% if request.endpoint == 'become_expert' %} active{% endif %}">
+                        <i class="fas fa-plus"></i> انضم كخبير
+                    </a>
+                {% elif session.get('is_admin') %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-dark-pop btn-sm"><i class="fas fa-th-large"></i> لوحة الإدارة</a>
+                {% endif %}
+                {% if session.get('user_name') %}
+                    {% if is_member %}
+                        <a href="{{ url_for('profile') }}" class="user-chip{% if request.endpoint == 'profile' %} active{% endif %}" title="ملفي الشخصي">
+                            <span class="avatar" aria-hidden="true">{{ session['user_name'] | initials }}</span>
+                            {{ session['user_name'] }}
+                        </a>
+                    {% else %}
+                        <span class="user-chip">
+                            <span class="avatar" aria-hidden="true">{{ session['user_name'] | initials }}</span>
+                            {{ session['user_name'] }}
+                        </span>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="icon-btn" aria-label="تسجيل الخروج" title="تسجيل الخروج">
+                        <i class="fas fa-sign-out-alt fa-flip-horizontal"></i>
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-line btn-sm{% if request.endpoint == 'login' %} active{% endif %}">تسجيل الدخول</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-primary-pop btn-sm">إنشاء حساب</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

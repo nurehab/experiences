@@ -1,0 +1,4 @@
+/* Add expert (admin) */
+
+.add-form { display: grid; gap: 18px; max-width: 820px; }
+.add-intro { margin: 0; color: var(--ink-2); }

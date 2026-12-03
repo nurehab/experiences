@@ -1,0 +1,49 @@
+/* Become an expert */
+
+.apply-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 24px;
+    align-items: start;
+}
+
+.apply-form { display: grid; gap: 18px; }
+
+.apply-side {
+    position: sticky;
+    top: calc(var(--nav-height) + 18px);
+    display: grid;
+    gap: 16px;
+}
+
+.side-label { margin: 0; color: var(--muted); font-size: 14px; font-weight: 500; }
+
+.preview-card { box-shadow: var(--pop); }
+.preview-card .expert-avatar { position: relative; }
+.preview-card .expert-avatar img { position: absolute; inset: 0; }
+.preview-card h3, .preview-card .expert-headline { overflow-wrap: anywhere; }
+
+.tips { padding: 18px; }
+.tips h3 { font-size: 1rem; margin-bottom: 10px; }
+
+.tips ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14.5px; }
+.tips li { padding-inline-start: 18px; position: relative; }
+.tips li::before { content: ""; position: absolute; right: 0; top: 0.65em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+
+.pending-note {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 760px;
+    padding: 26px;
+    box-shadow: var(--pop);
+}
+
+.pending-note .empty-icon { flex: none; margin: 0; }
+.pending-note h2 { font-size: 1.3rem; }
+.pending-note p { color: var(--ink-2); }
+
+@media (max-width: 991.98px) {
+    .apply-layout { grid-template-columns: 1fr; }
+    .apply-side { position: static; }
+}

@@ -1,0 +1,71 @@
+/* Experts listing */
+
+.experts-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.experts-head > div:first-child { display: grid; gap: 10px; }
+
+.experts-total {
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    border: var(--border);
+    border-radius: 50%;
+    background: var(--yellow);
+    text-align: center;
+    transform: rotate(-8deg);
+    box-shadow: var(--pop-sm);
+}
+
+.experts-total b { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
+.experts-total span { font-size: 13px; font-weight: 700; margin-top: -20px; }
+
+.toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);  /* keeps the scrolling filter row inside the card */
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 16px;
+}
+
+.search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--paper);
+}
+
+.search-field .fas { color: var(--muted); }
+
+.search-field input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    border: 0;
+    background: transparent;
+    font-family: var(--font);
+    font-size: 16px;
+    outline: 0;
+}
+
+.search-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14); }
+
+.filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+}
+
+.results-line { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+
+#noResults { margin-top: 10px; }

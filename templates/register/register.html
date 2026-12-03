@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | تبادل خبرات</title>
+    {% include 'partials/head.html' %}
+    <link href="{{ url_for('static', filename='common/site.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='register/register.css') }}" rel="stylesheet">
+</head>
+<body class="auth-page">
+    {% include 'partials/navbar.html' %}
+
+    <main class="auth">
+        <div class="container auth-grid">
+            <section class="auth-card">
+                <span class="kicker">حساب مجاني</span>
+                <h1>إنشاء حساب</h1>
+                {% include 'partials/flash.html' %}
+
+                <form method="post" class="auth-form" novalidate data-validate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div>
+                        <label class="form-label" for="name">الاسم</label>
+                        <input class="form-control" type="text" id="name" name="name" placeholder="اسمك كما تحب أن يظهر" autocomplete="name" required>
+                    </div>
+                    <div class="two-cols">
+                        <div>
+                            <label class="form-label" for="email">البريد الإلكتروني</label>
+                            <input class="form-control ltr-input" type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="phone">رقم الهاتف</label>
+                            <input class="form-control ltr-input" type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" autocomplete="tel" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label" for="password">كلمة المرور</label>
+                        <div class="password-wrap">
+                            <input class="form-control ltr-input" type="password" id="password" name="password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="إظهار كلمة المرور"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-pop btn-lg w-100">إنشاء الحساب</button>
+                </form>
+
+                <p class="auth-switch">عندك حساب؟ <a href="{{ url_for('login') }}">سجّل دخولك</a></p>
+            </section>
+
+            <aside class="auth-info">
+                <h2>ماذا بعد التسجيل؟</h2>
+                <ul>
+                    <li><span>1</span>تسجّل دخولك وتتصفّح الخبراء.</li>
+                    <li><span>2</span>تتواصل مع اللي جرّب قبلك.</li>
+                    <li><span>3</span>تقدّم كخبير وتشارك اللي تعلّمته.</li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="auth-footer">
+        <div class="container">
+            <span>© 2026 تبادل خبرات. جميع الحقوق محفوظة.</span>
+            <span>اسأل · جرّب · شارك</span>
+        </div>
+    </footer>
+
+    {% include 'partials/scripts.html' %}
+    <script src="{{ url_for('static', filename='register/register.js') }}"></script>
+</body>
+</html>

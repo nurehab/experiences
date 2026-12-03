@@ -1,0 +1,82 @@
+/* Login page — like the reference: white form card next to a soft grey info box,
+   navbar on top and a one-line footer. (register.css has the same rules plus .two-cols.) */
+
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+.auth { flex: 1; padding: 64px 0; }
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 540px) minmax(0, 500px);
+    gap: 40px;
+    justify-content: center;
+    align-items: start;
+}
+
+.auth-card {
+    padding: 40px;
+    border: var(--border);
+    border-radius: 20px;
+    background: var(--paper);
+}
+
+.auth-card .kicker { margin-bottom: 10px; }
+.auth-card h1 { margin: 0 0 24px; font-size: clamp(1.7rem, 3vw, 2rem); }
+.auth-card .flash-stack { margin-bottom: 18px; }
+
+.auth-form { display: grid; gap: 18px; }
+
+.password-wrap { position: relative; }
+.password-wrap .form-control { padding-left: 46px; }
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--muted);
+    transform: translateY(-50%);
+}
+
+.password-toggle:hover { background: var(--soft); color: var(--ink); }
+
+.field-error { margin-top: 6px; color: var(--bad); font-size: 13px; font-weight: 600; }
+.form-control.is-invalid { border-color: var(--bad); background-image: none; padding-right: 14px; }
+
+.auth-switch { margin: 20px 0 0; color: var(--muted); font-size: 14.5px; }
+.auth-switch a { font-weight: 700; margin-inline-start: 6px; }
+
+.auth-info { padding: 28px; border-radius: 20px; background: var(--lilac); }
+.auth-info h2 { margin: 0 0 16px; font-size: 1.1rem; }
+.auth-info ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14.5px; }
+.auth-info li { display: flex; align-items: center; gap: 12px; }
+
+.auth-info li span {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--teal-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-footer { padding: 22px 0; background: var(--paper); border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+.auth-footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 991.98px) {
+    .auth-grid { grid-template-columns: minmax(0, 560px); }
+}
+
+@media (max-width: 575.98px) {
+    .auth { padding: 32px 0; }
+    .auth-card { padding: 24px 20px; }
+}
